@@ -78,7 +78,7 @@ void loop() {                     // Repeats continuously while powered.
 
     lcd.setRGB(0, 0, 80);         // Sets the backlight to dim blue.
     lcd.setCursor(0, 0);          // Selects the first row.
-    lcd.print("PARKING ASSIST "); // Displays the project title.
+   
     lcd.setCursor(0, 1);          // Selects the second row.
     lcd.print("SYSTEM OFF      ");// Displays the system status.
 
