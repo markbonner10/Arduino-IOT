@@ -1,0 +1,33 @@
+#include <Wire.h>                  // Enables I2C communication.
+
+#include "rgb_lcd.h"               // Loads the Grove RGB LCD library.
+
+#include <WiFiS3.h>                // Loads the Arduino Uno R4 WiFi library.
+
+#include <WiFiClient.h>            // Enables communication with web servers.
+
+#include <arduino_secret.h>
+
+// Stores the WiFi network name.
+
+char ssid[] = "SECRET_SSID";
+
+// Stores the WiFi password.
+
+char pass[] = "SECRET_PASS";
+
+// Stores the ThingSpeak server address.
+
+const char* server = "api.thingspeak.com";
+
+// Stores the ThingSpeak Write API Key.
+
+String writeAPIKey = "YOUR_API_KEY";
+
+// Creates a WiFi client object.
+
+WiFiClient client;
+
+// Creates the LCD display object.
+
+rgb_lcd lcd;
