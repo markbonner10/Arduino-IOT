@@ -31,3 +31,42 @@ WiFiClient client;
 // Creates the LCD display object.
 
 rgb_lcd lcd;
+
+// Reads the Grove Light Sensor.
+const int lightPin = A0;
+
+// Controls the Grove LED module.
+const int ledPin = 3;
+
+// Controls the Grove Buzzer module.
+const int buzzerPin = 4;
+
+// Reads the Grove Button module.
+const int buttonPin = 2;
+
+// Stores whether the system is switched on.
+bool systemOn = true;
+
+// Stores the previous state of the button.
+bool lastButtonState = LOW;
+
+// Records when the button was last pressed.
+unsigned long lastPress = 0;
+
+// Records when the buzzer last changed state.
+unsigned long lastBeep = 0;
+
+// Records when data was last uploaded.
+unsigned long lastUpload = 0;
+
+// Stores whether the buzzer is currently active.
+bool buzzerOn = false;
+
+// Stores the number of warning events.
+int warningCount = 0;
+
+// Stores the number of STOP events.
+int stopCount = 0;
+
+// Stores the previous parking status.
+String previousStatus = "";
