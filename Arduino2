@@ -70,3 +70,88 @@ int stopCount = 0;
 
 // Stores the previous parking status.
 String previousStatus = "";
+
+// Connects the Arduino to the WiFi network.
+void connectWiFi()
+
+{
+
+    // Displays a message in the Serial Monitor.
+    Serial.println("Connecting to WiFi...");
+
+    // Continues trying until connected.
+    while (WiFi.begin(ssid, pass) != WL_CONNECTED)
+
+    {
+        Serial.println("Retrying...");
+        delay(3000);
+    }
+
+    // Displays confirmation.
+    Serial.println("WiFi Connected");
+
+    // Displays the assigned IP address.
+    Serial.println(WiFi.localIP());
+
+}
+
+// Uploads sensor information to ThingSpeak.
+
+void sendToThingSpeak(int lightLevel, String statusText)
+
+{
+    // Attempts to connect to ThingSpeak.
+    if (client.connect(server, 80))
+    {
+        // Stores a numerical version of the parking status.
+        int statusValue = 0;
+
+        // Converts SAFE to 1.
+        if (statusText == "SAFE")
+        {
+            statusValue = 1;
+        }
+
+        // Converts CAUTION to 2.
+        else if (statusText == "CAUTION")
+        {
+            statusValue = 2;
+        }
+
+        // Converts WARNING to 3.
+        else if (statusText == "WARNING")
+        {
+            statusValue = 3;
+        }
+
+        // Converts STOP to 4.
+        else
+        {
+            statusValue = 4;
+        }
+
+        // Creates the URL used by ThingSpeak.
+        String url =
+            "/update?api_key=" + writeAPIKey +
+            "&field1=" + String(lightLevel) +
+            "&field2=" + String(statusValue) +
+            "&field3=" + String(systemOn) +
+            "&field4=" + String(warningCount) +
+            "&field5=" + String(stopCount);
+
+ // Sends a HTTP GET request.
+        client.print("GET " + url + " HTTP/1.1\r\n");
+
+        // Identifies the server.
+        client.print("Host: api.thingspeak.com\r\n");
+
+        // Closes the connection afterwards.
+        client.print("Connection: close\r\n\r\n");
+
+        // Displays confirmation in Serial Monitor.
+        Serial.println("Data uploaded to ThingSpeak");
+
+        // Closes the client connection.
+        client.stop();
+    }
+}
